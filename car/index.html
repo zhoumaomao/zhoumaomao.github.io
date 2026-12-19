@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0b0d">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <title>Car Theater</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0b0d'/%3E%3Crect x='10' y='16' width='44' height='28' rx='6' fill='%23f5f5f7'/%3E%3Cpath d='M28 23v14l12-7-12-7z' fill='%230b0b0d'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #0b0b0d;
+      --bg-elevated: #141418;
+      --card: #17171c;
+      --card-border: rgba(255, 255, 255, 0.08);
+      --text: #f5f5f7;
+      --muted: #9a9aa3;
+      --prime: #00a8e1;
+      --youtube: #ff2d2d;
+      --x: #e7e9ea;
+      --gmail: #ea4335;
+      --radius: 28px;
+      --gap: clamp(14px, 2.2vh, 28px);
+      --pad-x: clamp(18px, 3.2vw, 48px);
+      --pad-y: clamp(14px, 2.4vh, 32px);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", "PingFang SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow: hidden;
+    }
+
+    .page {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      padding:
+        max(var(--pad-y), env(safe-area-inset-top))
+        max(var(--pad-x), env(safe-area-inset-right))
+        max(var(--pad-y), env(safe-area-inset-bottom))
+        max(var(--pad-x), env(safe-area-inset-left));
+      background:
+        radial-gradient(ellipse 80% 55% at 50% -10%, rgba(255, 255, 255, 0.06), transparent 55%),
+        var(--bg);
+    }
+
+    header {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 4px 6px 14px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(22px, 3.2vh, 34px);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      line-height: 1.1;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(14px, 2vh, 18px);
+      letter-spacing: 0.08em;
+    }
+
+    .grid {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: var(--gap);
+    }
+
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(10px, 1.8vh, 18px);
+      min-height: 0;
+      padding: clamp(16px, 2.4vh, 32px);
+      overflow: hidden;
+      text-decoration: none;
+      color: var(--text);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), transparent 42%), var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      transition: transform 120ms ease, border-color 120ms ease, background-color 120ms ease, box-shadow 120ms ease;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: auto 12% -40% 12%;
+      height: 70%;
+      background: radial-gradient(ellipse at center, var(--accent) 0%, transparent 70%);
+      opacity: 0.18;
+      pointer-events: none;
+    }
+
+    .card:hover,
+    .card:focus-visible {
+      border-color: color-mix(in srgb, var(--accent) 55%, white 8%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.06),
+        0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent),
+        0 18px 40px rgba(0, 0, 0, 0.35);
+      outline: none;
+    }
+
+    .card:active {
+      transform: scale(0.985);
+      background-color: #1d1d24;
+      border-color: var(--accent);
+    }
+
+    .icon {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      width: clamp(72px, 12vh, 112px);
+      height: clamp(72px, 12vh, 112px);
+      border-radius: 24px;
+      background: color-mix(in srgb, var(--accent) 16%, #101014);
+      box-shadow: 0 0 28px color-mix(in srgb, var(--accent) 28%, transparent);
+    }
+
+    .icon svg {
+      width: 58%;
+      height: 58%;
+      display: block;
+    }
+
+    .label {
+      position: relative;
+      z-index: 1;
+      font-size: clamp(26px, 4.4vh, 42px);
+      font-weight: 650;
+      letter-spacing: 0.01em;
+      line-height: 1.1;
+      text-align: center;
+    }
+
+    .prime { --accent: var(--prime); }
+    .youtube { --accent: var(--youtube); }
+    .x { --accent: var(--x); }
+    .gmail { --accent: var(--gmail); }
+
+    @media (max-width: 720px), (orientation: portrait) and (max-width: 900px) {
+      body {
+        overflow: auto;
+      }
+
+      .page {
+        height: auto;
+        min-height: 100vh;
+        min-height: 100dvh;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: none;
+      }
+
+      .card {
+        min-height: 148px;
+      }
+    }
+
+    @media (max-width: 980px) and (min-width: 721px) and (orientation: landscape) {
+      .grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1>Car Theater</h1>
+      <p class="subtitle">快捷入口</p>
+    </header>
+
+    <nav class="grid" aria-label="Website shortcuts">
+      <a class="card prime" href="https://www.primevideo.com/">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <rect x="8" y="14" width="48" height="32" rx="8" fill="#00A8E1"/>
+            <path d="M28 24.5v15l13-7.5-13-7.5z" fill="#0b0b0d"/>
+            <path d="M18 50c8.5 4.2 19.5 4.2 28 0" stroke="#00A8E1" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M42.5 48.2l4.8 1.4-2.2 3.6" stroke="#00A8E1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="label">Prime Video</span>
+      </a>
+
+      <a class="card youtube" href="https://www.youtube.com/">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <rect x="6" y="16" width="52" height="32" rx="10" fill="#FF2D2D"/>
+            <path d="M28 24.8v14.4L41.5 32 28 24.8z" fill="#fff"/>
+          </svg>
+        </span>
+        <span class="label">YouTube</span>
+      </a>
+
+      <a class="card x" href="https://x.com/">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <path fill="#E7E9EA" d="M18.9 12h8.1l8.3 11.5L45.7 12H52L38.4 28.4 53.2 52h-8.1L36.2 39.6 24.4 52H18l14.4-17.2L18.9 12zm7.3 4.3 18.7 31.4h3.6L29.8 16.3h-3.6z"/>
+          </svg>
+        </span>
+        <span class="label">X</span>
+      </a>
+
+      <a class="card gmail" href="https://mail.google.com/">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <rect x="8" y="16" width="48" height="34" rx="6" fill="#EA4335"/>
+            <path d="M10 20.5 32 36 54 20.5" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M10 46.5 24.5 34" stroke="#FBBC04" stroke-width="3.4" stroke-linecap="round"/>
+            <path d="M54 46.5 39.5 34" stroke="#34A853" stroke-width="3.4" stroke-linecap="round"/>
+            <path d="M10 20.5v26" stroke="#4285F4" stroke-width="3.4" stroke-linecap="round"/>
+            <path d="M54 20.5v26" stroke="#EA4335" stroke-width="3.4" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="label">Gmail</span>
+      </a>
+    </nav>
+  </div>
+</body>
+</html>
